@@ -2,9 +2,10 @@ While mave itself is not complicated to install, many of the packages it uses ca
 
 The most sure-fire way to install mave (tested on Ubuntu 14.04) is to make sure you have all of the dependencies and build tools installed first:
 
-sudo apt-get install build-essential python-dev python-pip \
-  python-numpy python-scipy python-dateutil libatlas-dev g++
-sudo pip install scikit-learn
+    sudo apt-get install build-essential python-dev python-pip \
+      python-numpy python-scipy python-dateutil libatlas-dev g++
+    sudo pip install scikit-learn
 
 Then install mave without dependencies:
-sudo pip install mave --no-deps
+
+    sudo pip install mave --no-deps
