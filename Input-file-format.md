@@ -9,7 +9,8 @@ Up to the first 100 lines of the file can be used to describe the input file. If
 * To use outside air temperature data from a previous time period as an input feature for a model (where applicable), the column containing weather data must be named: '**dboatF**'. We recommend using this feature if you have outside air temperature data as it can capture the effects of precooling, the impact of a warmer or a cooler night on otherwise identical data later in the day, etc.
 * Any other columns of data must be named (but it can be any arbitrarily selected name) or that data will be ignored and not used as an input feature
 
-###Opening an example csv file in a text editors will show something like this:
+### Example data
+Opening an example csv file in a text editors will show something like this:
 
     buildingID,zip,country,floorarea.SF,buildingtype.STR
     cbe_08,94720,us,238270,education-college_university
