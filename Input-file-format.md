@@ -10,7 +10,7 @@ Up to the first 100 lines of the file can be used to describe the input file. If
 * Any other columns of data must be named (but it can be any arbitrarily selected name) or that data will be ignored and not used as an input feature
 
 ### Example data
-Opening an example csv file in a text editors will show something like this:
+Opening an example csv file in any plain text editor will show something like this:
 
     buildingID,zip,country,floorarea.SF,buildingtype.STR
     cbe_08,94720,us,238270,education-college_university
