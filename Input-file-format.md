@@ -1,7 +1,7 @@
 There are example input files in the data subfolder that comes as part of the mave installation. The formatting requirements are described below in detail:
 
 ##Metadata section
-Up to the first 100 lines of the file can be used to describe the input file. If 'country' is entered, and the value below it matches '**us**', then mave will also include standard federal holidays as input features to the model (where applicable).
+Up to the first 100 lines of the file can be used to describe the input file. If 'country' is entered, and the value below it matches '**us**', then mave will also include standard federal holidays in the United States as an available input feature to the model.
 
 ##Column name requirements for the data section:
 The first column must be named: '**timeLOCAL**'. As that implies, this column should contain the local datetime at which the other data was measured. This is also sometimes called a timestamp. The standard format that mave uses is "%m/%d/%y %H:%M". Input data using that format will be processed slightly faster than other formats, however as long as the format is consistent and logical, it will still be read successfully. 
