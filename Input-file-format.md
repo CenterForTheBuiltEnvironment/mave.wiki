@@ -11,13 +11,16 @@ Any other columns of data must be named (but it can be any arbitrarily selected 
 
 ##Opening an example csv file in a text editors will show something like this:
 
-buildingID,zip,country,floorarea.SF,buildingtype.STR
-cbe_08,94720,us,238270,education-college_university
-# Any other imformation
-time.LOCAL,wbelectricity.kWh,dboat.F,
-1/29/2012 12:45,107,59.381,
-1/29/2012 13:00,106,60.15,
-1/29/2012 13:15,107,60.759,
-1/29/2012 13:30,113,60.469,
-1/29/2012 13:45,109,60.525,
+    buildingID,zip,country,floorarea.SF,buildingtype.STR
+    cbe_08,94720,us,238270,education-college_university
+    some other information
+    even more information
+    etc. (up to 100 lines)
+    
+    time.LOCAL,wbelectricity.kWh,dboat.F,
+    1/29/2012 12:45,107,59.381,
+    1/29/2012 13:00,106,60.15,
+    1/29/2012 13:15,107,60.759,
+    1/29/2012 13:30,113,60.469,
+    1/29/2012 13:45,109,60.525,
 ......
