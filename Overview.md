@@ -1,22 +1,9 @@
-Mave is a tool for automated measurement and verification. 
+Mave is a tool for automated measurement and verification. At it's most simple, the aim is to take a energy consumption data from before and after a retrofit (pre-retrofit and post-retrofit data) and to predict how much energy the retrofit saved. Mave does this by training a model(s) to the data and using that model to predict energy consumption during another periods. There are three main approaches used:
 
-## Input and preprocessing
-### Input file
-The program accepts an input file  as described by the [input file format page](https://github.com/CenterForTheBuiltEnvironment/mave/wiki/Input-file-format). At a minimum, this input file contains a list of datetimes with an associated target measured value (typically either energy consumption or power). Most files also contain other information that affect the target data, such as outdoor drybulb air temperature. 
+## Singe Model Measurement and Verification
+In this case mave trains one model to the pre-retrofit data and uses the model to predict what the energy consumption would have been during the post-retrofit period if no retrofit had occurred. It then compares the prediction to the actual measured post-retrofit data to estimate how much energy the retrofit actually saved during the post-retrofit period.
 
-### Input features
-Mave reads an input file and pre-processesit into a set of input features and target values.
-
-### Standardization
-Mave standardizes input features and the target data so that each has zero mean and unit variance (mean value is 0 and standard deviation is 1). This is done to ensure that the machine learning algorithms behave optimally. Once a model is fit to the data
-
-### Modeling
-Using the preprocessed input data, mave builds a number of models that attempt to predict the target value given a set of input features. Each model uses a different method. By default mave will apply the following models: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & the Extra Trees Regressor.
-
-#### Model selection
-Mave selects the best model  
-
-
-###
-
- 
+## Dual Model Measurement and Verification Normalized to Typical Meteorological Year
+In this case mave trains _two_ models: one to the pre-retrofit data and one to the post-retrofit data. Mave uses each model to predict energy consumption over _the entire period_ contained within the input file. It then compares the two predictions to estimate how much energy would have been saved if the retrofit was done at the beginning of the period (a theoretical scenario). 
+## Dual Model Measurement and Verification Normalized to Typical Meteoroloigcal Year Data
+In this case mave trains two models: one to the pre-retrofit data and one to the post-retrofit data. Mave uses each model to predict energy consumption for a file that contains Typical Meteorological Year Data. It then compares the two predictions to estimate how much energy the retrofit would save in a typical year. This approach only works if the model was trained on datetime and weather input features alone. For example, if 'total' building occupancy' or 'units produced' were an input feature in the input file, this information will not be present in the TMY file, and thus a predication will not be possible. The previous method is more useful in this case.
