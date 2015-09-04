@@ -1,1 +1,1 @@
-Mave is a tool for automated measurement and verification. The program accepts an input file  as described by the [input file format page]<https://github.com/CenterForTheBuiltEnvironment/mave/wiki/Input-file-format>.
+Mave is a tool for automated measurement and verification. The program accepts an input file  as described by the [input file format page](https://github.com/CenterForTheBuiltEnvironment/mave/wiki/Input-file-format).
