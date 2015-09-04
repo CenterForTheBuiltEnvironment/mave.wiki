@@ -1,6 +1,6 @@
 Mave is a tool for automated measurement and verification. At it's most simple, the aim is to take a energy consumption data from before and after a retrofit (pre-retrofit and post-retrofit data) and to predict how much energy the retrofit saved. Mave does this by training a model(s) to the data and using that model to predict energy consumption during another periods. There are three main approaches used:
 
-## Singe Model Measurement and Verification
+#### Single Model Measurement and Verification
 In this case mave trains one model to the pre-retrofit data and uses the model to predict what the energy consumption would have been during the post-retrofit period if no retrofit had occurred. It then compares the prediction to the actual measured post-retrofit data to estimate how much energy the retrofit actually saved during the post-retrofit period.
 
 ## Dual Model Measurement and Verification Normalized to Typical Meteorological Year
