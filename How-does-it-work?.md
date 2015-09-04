@@ -39,12 +39,15 @@ Lastly, an unlimited number of changepoints can be defined. This is useful where
      (datetime(2014, 1, 17, 0, 0), Preprocessor.DISCARD_TAG),
      (datetime(2014, 1, 18, 0, 0), Preprocessor.POST_DATA_TAG)] 
 
+
 ### Modeling
-Using the preprocessed input data, mave uses several different methods to build a mode. By default mave will apply the following models: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.
+Depending on the approach taken to M&V
+Using the preprocessed input data, mave uses several different methods to build a model. By default mave will train a model using the following modeling methods: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.  
+
+#### Parameter selection for each method
+Each of these methods has an associated set of configuration parameters. For example, the simple case of the Hour of Week Bin Regressor might predict using either the mean or the median value of each bin. For these simple methods mave explores all possible combinations. However, the more complex methods typically have more parameters and thousands (or millions) of combinations of these parameters. For these complex methods, mave trains a model using a randomly selected sets of parameter values and iterates this process (default search_iterations=20).
 
 #### Model selection
-Mave selects the best model used k-fold cross-validation. Essentially this means splitting the dataset
+For each method, mave selects the best performing set of parameter values using k-fold cross validation (default k=10), according to the R2 value. Mave then selects an overall best model also based on the highest R2 value, and this is the final model used for prediction. For the majority of datasets we have looked at, typically this is either the Random Forest Regressor or Extra Trees Regressor.
 
-###
-
- 
+####
