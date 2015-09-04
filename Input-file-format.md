@@ -19,7 +19,7 @@ Opening an example csv file in any plain text editor will show something like th
     even more information
     etc. (up to 100 lines)
     
-    time.LOCAL,wbelectricity.kWh,dboat.F,
+    LocalDateTime,EnergyConsumption,OutsideDryBulbTemperature,
     1/29/2012 12:45,107,59.381,
     1/29/2012 13:00,106,60.15,
     1/29/2012 13:15,107,60.759,
