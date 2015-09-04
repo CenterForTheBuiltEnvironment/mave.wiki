@@ -20,21 +20,24 @@ This is the simplest method to define the post-retrofit data period. The 'test_s
 
 ##### Define a changepoint: 
 This allows the user to define multiple periods within the same input file. By default, all of the input file is assumed to be pre-retrofit data. Adding a changepoint with a post-retrofit tag will split the input file into pre- and post-retrofit data at that point. For example, this changepoint means that the post-retrofit period begins on January 5th, 2013 at 00:00.
-                   [(datetime(2013, 1, 5, 0, 0), Preprocessor.POST_DATA_TAG)]
+
+    [(datetime(2013, 1, 5, 0, 0), Preprocessor.POST_DATA_TAG)]
 
 ##### Define a changepoint and discarding some data: 
 Similarly, the changepoint feature allows you to specify some data to be discarded from both the pre-retrofit and post-retrofit periods. This can be useful if there is a known period when the measured data is not energy consumption data (the target data) is not representative, and wishes to have excluded from the file. Defining it this way allows the historical input features. For example, this list of changepoints means that the energy consumption data after January 4th, 2014 at 00:00 will be ignored up until the post-retrofit period begins on January 5th, 2014 at 00:00. It is important to note that the historical outdoor air temperature data (if present) will still be used, which is the advantage of using the changepoint feature instead of simply deleting those rows from the input file entirely.
-                   [(datetime(2014, 1, 4, 0, 0), Preprocessor.DISCARD_TAG),
-                   (datetime(2014, 1, 5, 0, 0), Preprocessor.POST_DATA_TAG)]
+
+    [(datetime(2014, 1, 4, 0, 0), Preprocessor.DISCARD_TAG),
+     (datetime(2014, 1, 5, 0, 0), Preprocessor.POST_DATA_TAG)]
 
 ##### Define multiple changepoints: 
 Lastly, an unlimited number of changepoints can be defined. This is useful where the 'retrofit' under evaluation is a building controls retrofit that can be switched on and off (perhaps multiple times). For example, the following list of changepoints means the model includes the data before January 1st, 2014 at 00:00 in the pre-retrofit data, discards the next day, includes the following week in the post-retrofit data, discards the next day, includes the following week as pre-retrofit data, discards the next day, and includes all the subsequent data as post-retrofit data.
-                   [(datetime(2014, 1, 1, 0, 0), Preprocessor.DISCARD_TAG),
-                    (datetime(2014, 1, 2, 0, 0), Preprocessor.POST_DATA_TAG),
-                    (datetime(2014, 1, 9, 0, 0), Preprocessor.DISCARD_TAG),
-                    (datetime(2014, 1, 10, 0, 0), Preprocessor.PRE_DATA_TAG),
-                    (datetime(2014, 1, 17, 0, 0), Preprocessor.DISCARD_TAG),
-                    (datetime(2014, 1, 18, 0, 0), Preprocessor.POST_DATA_TAG)] 
+
+    [(datetime(2014, 1, 1, 0, 0), Preprocessor.DISCARD_TAG),
+     (datetime(2014, 1, 2, 0, 0), Preprocessor.POST_DATA_TAG),
+     (datetime(2014, 1, 9, 0, 0), Preprocessor.DISCARD_TAG),
+     (datetime(2014, 1, 10, 0, 0), Preprocessor.PRE_DATA_TAG),
+     (datetime(2014, 1, 17, 0, 0), Preprocessor.DISCARD_TAG),
+     (datetime(2014, 1, 18, 0, 0), Preprocessor.POST_DATA_TAG)] 
 
 ### Modeling
 Using the preprocessed input data, mave uses several different methods to build a mode. By default mave will apply the following models: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.
