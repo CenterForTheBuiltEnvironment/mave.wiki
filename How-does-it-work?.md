@@ -23,7 +23,7 @@ This allows the user to define multiple periods within the same input file. By d
 
     [(datetime(2013, 1, 5, 0, 0), Preprocessor.POST_DATA_TAG)]
 
-##### Define a changepoint and discarding some data: 
+##### Define a changepoint and discard some data: 
 Similarly, the changepoint feature allows you to specify some data to be discarded from both the pre-retrofit and post-retrofit periods. This can be useful if there is a known period when the measured data is not energy consumption data (the target data) is not representative, and wishes to have excluded from the file. Defining it this way allows the historical input features. For example, this list of changepoints means that the energy consumption data after January 4th, 2014 at 00:00 will be ignored up until the post-retrofit period begins on January 5th, 2014 at 00:00. It is important to note that the historical outdoor air temperature data (if present) will still be used, which is the advantage of using the changepoint feature instead of simply deleting those rows from the input file entirely.
 
     [(datetime(2014, 1, 4, 0, 0), Preprocessor.DISCARD_TAG),
@@ -41,13 +41,13 @@ Lastly, an unlimited number of changepoints can be defined. This is useful where
 
 
 ### Modeling
-Depending on the approach taken to M&V
-Using the preprocessed input data, mave uses several different methods to build a model. By default mave will train a model using the following modeling methods: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.  
+Using the pre-processed input data, mave uses several different methods to build a model on the pre-retrofit data using the following methods: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.
 
 #### Parameter selection for each method
-Each of these methods has an associated set of configuration parameters. For example, the simple case of the Hour of Week Bin Regressor might predict using either the mean or the median value of each bin. For these simple methods mave explores all possible combinations. However, the more complex methods typically have more parameters and thousands (or millions) of combinations of these parameters. For these complex methods, mave trains a model using a randomly selected sets of parameter values and iterates this process (default search_iterations=20).
+Each of these methods has an associated set of configuration parameters. For example, the simple case of the Hour of Week Bin Regressor might make a prediction using either the mean or the median of each bin. For these simple methods mave explores all possible combinations of parameter values. However, the more complex methods typically have more parameters and thousands (or millions) of combinations of parameter values. For these complex methods, mave trains a model using a randomly selected set of parameter values and iterates this process multiple times (default search_iterations=20).
 
 #### Model selection
-For each method, mave selects the best performing set of parameter values using k-fold cross validation (default k=10), according to the R2 value. Mave then selects an overall best model also based on the highest R2 value, and this is the final model used for prediction. For the majority of datasets we have looked at, typically this is either the Random Forest Regressor or Extra Trees Regressor.
+For each method, mave selects the best performing set of parameter values using k-fold cross validation (default k=10), according to the R2 value. Mave then selects an overall best model also based on the highest R2 value, and this is the final model used for prediction. For the vast majority of datasets we have looked at, this is typically either the Random Forest Regressor or Extra Trees Regressor.
 
 ####
+To be completed
