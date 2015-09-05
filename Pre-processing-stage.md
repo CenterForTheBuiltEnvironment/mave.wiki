@@ -1,4 +1,3 @@
-### Pre-processing
 #### Input file
 The program reads an input file as described by the [input file format page](https://github.com/CenterForTheBuiltEnvironment/mave/wiki/Input-file-format). At a minimum, this input file contains a list of datetimes with associated target data (typically either energy consumption or power). Most files also contain other information that affect the target data, usually at least the outdoor dry-bulb air temperature. 
 
