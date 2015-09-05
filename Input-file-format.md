@@ -9,8 +9,7 @@ Up to the first 100 lines of the file can be used to describe the input file. If
 
 ### Optional input data
 * To use outside air temperature data from a previous time period as an input feature for a model (where applicable), the column containing weather data must be named: '**OutsideDryBulbTemperature**'. We recommend using this feature if you have outside air temperature data as it can capture the effects of precooling, the impact of a warmer or a cooler night on otherwise identical data later in the day, etc.
-* As long as the column has a name (it can be any arbitrarily selected name) it will also be used as an input feature. An example might be 'number of occupants' or ' units produced'. 
-* Any other column of data that is not named  will be ignored and not used as an input feature.
+* As long as the column has a name (it can be any arbitrarily selected name) it will also be used as an input feature. An example might be 'number of occupants' or ' units produced'. Note that any column of data that is not named will be ignored and not used as an input feature.
 
 ### Example data
 Opening an example csv file in any plain text editor will show something like this:
