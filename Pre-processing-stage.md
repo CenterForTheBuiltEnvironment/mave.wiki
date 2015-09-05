@@ -6,8 +6,6 @@ Mave pre-processes the input file into a set of input features and target values
 
 By default, mave splits the datetime 'column' into 5 separate input features representing: the minute; hour of day; day of week; month; and whether or not the datetime was on (or near) a holiday. Mave uses the outdoor drybulb air temperature (if present in the file) to generate additional input features that represent the temperature a number of hours immediately prior to the meaurement at that datetime. This helps captures the lag effects caused by thermal mass, such as an unusally warm or cool night, or a pre-cooling strategy. By default, mave generates 2 additional outdoor dry-bulb temperature input features in the last 24 hours - the temperature 8 hours and 16 hours prior to the current datetime. Mave uses other data in the input file as a single input feature. Examples might include 'total building occupancy' or 'units produced'.
 
-Mave stores the input features in a 2 dimensional array named 'X' and the target data in a 1 dimensional array named 'y'.
-
 #### Standardization
 If one input feature has a much bigger range (0-100000) than another input feature (0-1), then some machine learning methods are more likely to add weight to the former feature regardless of the actual correlation with the target data. To avoid this issue, it is best practice to standardize the input features and the target data so that each has zero mean and unit variance (mean value is 0 and standard deviation is 1). Mave performs this step internally.
 
