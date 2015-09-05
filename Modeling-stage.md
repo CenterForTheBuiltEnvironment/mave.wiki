@@ -1,4 +1,3 @@
-### Modeling
 Using the pre-processed input data as described [here](https://github.com/CenterForTheBuiltEnvironment/mave/wiki/Pre-processing-stage), mave uses several different methods to build a model on the pre-retrofit data using the following methods: Dummy Regressor, Hour Of Week Bin Regressor, K Nearest Neighbors Regressor, Random Forest Regressor, & Extra Trees Regressor.
 
 #### Parameter selection for each method
